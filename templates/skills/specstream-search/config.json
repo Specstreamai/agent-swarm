@@ -1,0 +1,13 @@
+{
+  "kind": "skill",
+  "name": "specstream-search",
+  "displayName": "SpecStream Search",
+  "slug": "specstream-search",
+  "title": "SpecStream Search",
+  "description": "Search the live web and read up to 20 pages, PDFs, Word or Excel files per call through SpecStream, on one key. Use when an answer needs its source page, or when the pages to cite refuse a plain fetch.",
+  "version": "1.0.0",
+  "category": "skills",
+  "placeholders": ["SPECSTREAM_API_KEY"],
+  "runAllSeedersCandidate": false,
+  "tags": ["research", "search", "web"]
+}

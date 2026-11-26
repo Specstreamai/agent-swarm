@@ -1061,6 +1061,41 @@ export const INTEGRATIONS: IntegrationDef[] = [
     ],
   },
 
+  // ----------------------------------------------------------- SpecStream
+  {
+    id: "specstream",
+    name: "SpecStream",
+    description:
+      "Live web search with cited sources, and page, PDF, Word and Excel text for up to 20 URLs a call, over the SpecStream REST API.",
+    category: "other",
+    iconKey: "search",
+    logoSrc: "/integration-logos/specstream.svg",
+    docsUrl: "https://specstream.ai/agents.md",
+    recommendedSkills: [
+      {
+        name: "specstream-search",
+        source: "template",
+        templateRepo: "desplega-ai/agent-swarm",
+        templatePath: "templates/skills/specstream-search",
+        roles: ["lead", "worker"],
+        reason:
+          "Both endpoints, the `data` envelope, and the rule to read `status` before `text`. The key alone does not tell an agent that a 404 page comes back with text and `status: not_found`.",
+        installOnSetup: true,
+      },
+    ],
+    fields: [
+      {
+        key: "SPECSTREAM_API_KEY",
+        label: "API key",
+        type: "password",
+        required: true,
+        isSecret: true,
+        helpText:
+          "SpecStream API key, read by the specstream-search skill and sent as an `Authorization: Bearer` header. Get one at https://specstream.ai/workspace/keys",
+      },
+    ],
+  },
+
   // -------------------------------------------------------------- Anthropic
   {
     id: "anthropic",

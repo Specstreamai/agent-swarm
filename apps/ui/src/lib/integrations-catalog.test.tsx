@@ -134,3 +134,24 @@ describe("findCatalogField", () => {
     expect(findCatalogField("NOT_A_CATALOG_KEY")).toBeNull();
   });
 });
+
+describe("template skill integrations", () => {
+  test("SpecStream installs its own template and asks for the key that template reads", async () => {
+    const specstream = INTEGRATIONS.find((candidate) => candidate.id === "specstream");
+    expect(specstream).toBeDefined();
+    expect(
+      getIntegrationFields(specstream!)
+        .filter((field) => field.required)
+        .map((field) => field.key),
+    ).toEqual(["SPECSTREAM_API_KEY"]);
+    expect(findCatalogField("SPECSTREAM_API_KEY")?.field.isSecret).toBe(true);
+
+    const skill = specstream!.recommendedSkills?.[0];
+    expect(skill?.templatePath).toBe("templates/skills/specstream-search");
+    const config = await Bun.file(
+      new URL(`../../../../${skill!.templatePath}/config.json`, import.meta.url),
+    ).json();
+    expect(config.name).toBe(skill!.name);
+    expect(config.placeholders).toEqual(["SPECSTREAM_API_KEY"]);
+  });
+});
